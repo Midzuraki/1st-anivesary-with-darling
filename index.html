@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#070606">
   <meta name="description" content="Тихая история о любви, времени и четырёх картах. 28.12">
-  <title>28.12 — Четыре карты одной истории</title>
+  <title>28.12 — Четыре карты начала нашей истории</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;500;600;700&family=Cormorant+Garamond:wght@400;500;600;700&display=swap&subset=cyrillic" rel="stylesheet">
@@ -215,7 +215,7 @@
     <p class="hint" id="hint">Некоторые истории стоит открывать не спеша.</p>
   </main>
 
-  <div class="toast" id="toast" role="status" aria-live="polite">Время ещё не пришло. Карты откроются вечером 28 декабря в 20:00.</div>
+  <div class="toast" id="toast" role="status" aria-live="polite">Время ещё не пришло. Карты откроются вечером 28 декабря в 16:00.</div>
 
   <div class="modal" id="modal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
     <div class="modal-panel">
@@ -236,23 +236,23 @@
     const cardsData = [
       {
         id: "fool", image: "img/fool.png", numeral: "0", title: "Шут",
-        text: "Наше начало — это смелость сделать шаг навстречу неизвестному.\n\nС тобой даже привычный мир становится приключением. Пусть впереди будет ещё множество дорог, на которые мы решимся вместе."
+        text: "Наше начало было крайне спонтанным, резким и новым, но ведь лучшие вещи так иначинаются..\n\nС тобой даже обычный день превращается в приключение, тяжёлое или лёгкое, весёлое или грустное, неважно, я рад что каждый день мы начинаем новое и не хочу прекращать"
       },
       {
         id: "star", image: "img/star.png", numeral: "XVII", title: "Звезда",
-        text: "Ты — мой тихий свет, который не гаснет даже в самые долгие ночи.\n\nЭта карта о надежде, нежности и мечтах, которым мы однажды дадим стать реальностью. Спасибо, что светишь рядом."
+        text: "Ты - мой ориентир по жизни, всегда когда мне сложно я вспоминаю тебя и мене легче..\n\nЭта карта о надежде, нежности и мечтах, которые мы скоро претворим в реальность, в НАШУ реальность"
       },
       {
         id: "devil", image: "img/devil.png", numeral: "XV", title: "Дьявол",
-        text: "Между нами живёт притяжение — сильное, дерзкое и совершенно наше.\n\nПусть эта карта напоминает не о цепях, а о свободном выборе снова и снова быть рядом, желать, смеяться и чувствовать."
+        text: "Меня тянет к тебе, невероятно сильно, словно невидимыми цепями..\n\nЭта карто не о цепях что сковывают, это карта о трепете, страсти близости и тех узах между нами, что не дают нам потерять друг дурга даже в самые тёмные времена"
       },
       {
         id: "world", image: "img/world.png", numeral: "XXI", title: "Мир",
-        text: "Самая прекрасная точка пути — не конец, а мгновение, когда понимаешь: ты дома.\n\nПусть каждый пройденный год становится целой вселенной воспоминаний, а впереди всегда ждёт новая глава нашей общей истории."
+        text: "Самое приятное в пути это не его конец, а моменты когда вы можете идти вместе рука об руку и отдохнуть вместе в любой момент..\n\nВот уже и первый год как мы вместе, за это время я нашёл свой дом.. В тебе, любимая и хочу возвращаться в него всегда, всегда быть с тобой, быть вместе, хочу что бы каждый год вместе был ещё лучше предыдущего, я люблю тебя"
       }
     ];
 
-    const TARGET = new Date("2026-12-28T20:00:00+03:00").getTime();
+    const TARGET = new Date("2026-12-28T16:00:00+03:00").getTime();
     const countdownWrap = document.getElementById("countdownWrap");
     const revealHeading = document.getElementById("revealHeading");
     const cardsGrid = document.getElementById("cardsGrid");
@@ -260,10 +260,12 @@
     const previewIndicator = document.getElementById("previewIndicator");
     const hint = document.getElementById("hint");
     const modal = document.getElementById("modal");
-    let previewMode = new URLSearchParams(location.search).get("preview") === "true";
+    // ПРЕДПРОСМОТР: true — открыть карты сразу, false — обычный режим по дате.
+    // Перед публикацией на GitHub Pages оставь false.
+    const PREVIEW_MODE = false;
+    let previewMode = PREVIEW_MODE;
     let isUnlocked = false;
     let toastTimer;
-    let titleClicks = [];
 
     function updateCountdown() {
       const remaining = Math.max(0, TARGET - Date.now());
@@ -300,26 +302,6 @@
       clearTimeout(toastTimer);
       toastTimer = setTimeout(() => toast.classList.remove("show"), 3600);
     }
-
-    function togglePreview() {
-      previewMode = !previewMode;
-      syncAccessState();
-      if (!previewMode && Date.now() < TARGET) {
-        document.querySelectorAll(".tarot-card").forEach(card => {
-          card.classList.remove("flipped");
-        });
-      }
-    }
-
-    document.getElementById("secretTitle").addEventListener("click", () => {
-      const now = Date.now();
-      titleClicks = titleClicks.filter(time => now - time < 1500);
-      titleClicks.push(now);
-      if (titleClicks.length >= 5) {
-        titleClicks = [];
-        togglePreview();
-      }
-    });
 
     document.querySelectorAll(".tarot-card").forEach(card => {
       card.addEventListener("click", () => {
