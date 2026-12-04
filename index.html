@@ -1,0 +1,412 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#070606">
+  <meta name="description" content="Тихая история о любви, времени и четырёх картах. 28.12">
+  <title>28.12 — Четыре карты одной истории</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;500;600;700&family=Cormorant+Garamond:wght@400;500;600;700&display=swap&subset=cyrillic" rel="stylesheet">
+  <style>
+    :root {
+      color-scheme: dark;
+      --obsidian: #070606;
+      --bone: #d6c3a5;
+      --bone-dim: rgba(214,195,165,.62);
+      --red: #8a1c1c;
+      --red-glow: rgba(138,28,28,.38);
+      --gold-glow: rgba(214,195,165,.14);
+      --serif: "Cormorant Garamond", Georgia, serif;
+      --display: "Cinzel", "Times New Roman", serif;
+    }
+    * { box-sizing: border-box; }
+    html { min-height: 100%; background: var(--obsidian); }
+    body {
+      margin: 0; min-height: 100vh; overflow-x: hidden; color: var(--bone);
+      background:
+        radial-gradient(ellipse at 50% 34%, rgba(74,38,27,.16), transparent 55%),
+        radial-gradient(ellipse at 50% 100%, rgba(77,13,16,.12), transparent 55%),
+        var(--obsidian);
+      font-family: var(--serif); -webkit-font-smoothing: antialiased;
+    }
+    body::before {
+      content: ""; position: fixed; inset: 0; z-index: 1; pointer-events: none;
+      background: radial-gradient(ellipse at center, transparent 34%, rgba(0,0,0,.38) 100%);
+    }
+    #dust { position: fixed; inset: 0; width: 100%; height: 100%; z-index: 0; pointer-events: none; opacity: .58; }
+    .page { position: relative; z-index: 2; width: min(100% - 34px, 1040px); margin: 0 auto; padding: 48px 0 56px; text-align: center; }
+    .eyebrow { color: var(--bone-dim); font: 10px var(--display); letter-spacing: .34em; text-transform: uppercase; }
+    .date-title {
+      display: inline-block; margin: 13px 0 4px; padding: 0; border: 0; color: var(--bone);
+      background: transparent; cursor: pointer; font: 500 clamp(43px, 9vw, 78px)/1 var(--display);
+      letter-spacing: .09em; text-shadow: 0 0 30px rgba(214,195,165,.13);
+      transition: text-shadow .3s ease, color .3s ease;
+    }
+    .date-title:hover { color: #f0dfc4; text-shadow: 0 0 28px rgba(214,195,165,.28); }
+    .date-title:focus-visible, button:focus-visible { outline: 1px solid var(--bone); outline-offset: 6px; }
+    .subtitle { margin: 8px 0 0; color: var(--bone-dim); font-size: clamp(17px, 3vw, 21px); font-style: italic; letter-spacing: .035em; }
+    .ornament { display: flex; align-items: center; justify-content: center; gap: 13px; width: min(340px, 76%); margin: 30px auto 27px; color: var(--red); }
+    .ornament::before, .ornament::after { content: ""; height: 1px; flex: 1; background: linear-gradient(90deg, transparent, rgba(214,195,165,.42)); }
+    .ornament::after { transform: scaleX(-1); }
+    .ornament span { font-size: 15px; line-height: 1; }
+    .countdown-wrap { width: min(620px, 100%); margin: 0 auto 43px; transition: opacity .65s ease, transform .65s ease, max-height .65s ease, margin .65s ease; }
+    .countdown-wrap.hidden { opacity: 0; transform: translateY(-12px); max-height: 0; margin-bottom: 0; overflow: hidden; pointer-events: none; }
+    .countdown-label { margin-bottom: 14px; color: var(--bone-dim); font: 10px var(--display); letter-spacing: .24em; text-transform: uppercase; }
+    .countdown {
+      position: relative; display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px;
+      padding: 20px 14px; border: 1px solid rgba(214,195,165,.42);
+      background: linear-gradient(135deg, rgba(214,195,165,.035), transparent 55%, rgba(138,28,28,.055));
+      box-shadow: inset 0 0 24px rgba(214,195,165,.025), 0 12px 40px rgba(0,0,0,.25);
+    }
+    .countdown::before, .countdown::after { content: "✧"; position: absolute; color: var(--red); font-size: 14px; background: var(--obsidian); padding: 0 7px; }
+    .countdown::before { top: -9px; left: 12px; } .countdown::after { bottom: -9px; right: 12px; }
+    .time-unit { display: flex; flex-direction: column; gap: 5px; }
+    .time-value { font: 500 clamp(24px, 5vw, 38px)/1.1 var(--display); font-variant-numeric: tabular-nums; }
+    .time-name { color: var(--bone-dim); font-size: 14px; font-style: italic; }
+    .reveal-heading { min-height: 37px; margin: 0 auto 30px; color: #e4d3b8; font-size: clamp(21px, 4vw, 27px); font-style: italic; opacity: 0; transform: translateY(9px); transition: opacity .7s ease, transform .7s ease; }
+    .reveal-heading.visible { opacity: 1; transform: translateY(0); }
+    .cards-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: clamp(13px, 3vw, 28px); width: min(760px, 100%); margin: 0 auto; perspective: 1200px; }
+    .tarot-card { position: relative; width: 100%; aspect-ratio: 70 / 120; border: 0; padding: 0; background: transparent; cursor: pointer; perspective: 1000px; -webkit-tap-highlight-color: transparent; }
+    .card-inner {
+      position: absolute; inset: 0; border-radius: 10px; transform-style: preserve-3d;
+      transition: transform 1.05s cubic-bezier(.2,.72,.16,1), filter .35s ease;
+    }
+    .tarot-card:hover:not(.flipped) .card-inner { filter: drop-shadow(0 0 13px rgba(214,195,165,.2)); }
+    .tarot-card:hover:not(.flipped) { transform: translateY(-5px) rotateX(2deg) rotateY(-2deg); }
+    .tarot-card.flipped .card-inner { transform: rotateY(180deg); }
+    .card-face { position: absolute; inset: 0; overflow: hidden; border-radius: 10px; backface-visibility: hidden; -webkit-backface-visibility: hidden; }
+    .card-back { border: 1px solid rgba(214,195,165,.72); background: #100d0b; }
+    .card-back img, .card-front img { display: block; width: 100%; height: 100%; object-fit: cover; }
+    .card-back::after { content: ""; position: absolute; inset: 5px; border: 1px solid rgba(214,195,165,.34); border-radius: 6px; pointer-events: none; }
+    .card-front { transform: rotateY(180deg); border: 1px solid rgba(214,195,165,.78); background: #100d0b; }
+    .card-front::after { content: ""; position: absolute; inset: 4px; border: 1px solid rgba(214,195,165,.3); border-radius: 6px; pointer-events: none; }
+    .card-action {
+      display: block; width: 100%; margin-top: 12px; padding: 8px 3px; border: 1px solid rgba(214,195,165,.32);
+      background: rgba(12,9,8,.78); color: var(--bone); font: 9px var(--display); letter-spacing: .13em;
+      text-transform: uppercase; opacity: 0; transform: translateY(5px); pointer-events: none;
+      transition: opacity .35s ease, transform .35s ease, border-color .3s ease;
+    }
+    .tarot-card.flipped + .card-action { opacity: 1; transform: translateY(0); pointer-events: auto; }
+    .card-action:hover { border-color: var(--red); }
+    .card-slot { min-width: 0; }
+    .locked .tarot-card { cursor: not-allowed; }
+    .locked .tarot-card:hover { transform: none; }
+    .locked .tarot-card:hover .card-inner { filter: none; }
+    .locked .card-back { transition: border-color .2s, box-shadow .2s; }
+    .tarot-card.shake .card-inner { animation: shake .48s ease; }
+    .tarot-card.pulse .card-back { border-color: #b52a2a; box-shadow: 0 0 0 2px rgba(138,28,28,.35), 0 0 24px rgba(138,28,28,.35); }
+    @keyframes shake { 0%,100% { transform: translateX(0) rotate(0); } 18% { transform: translateX(-5px) rotate(-1.5deg); } 38% { transform: translateX(5px) rotate(1.5deg); } 58% { transform: translateX(-3px) rotate(-.8deg); } 78% { transform: translateX(2px) rotate(.5deg); } }
+    .hint { margin: 32px auto 0; color: rgba(214,195,165,.42); font-size: 16px; font-style: italic; }
+    .toast {
+      position: fixed; z-index: 10; left: 50%; bottom: max(24px, env(safe-area-inset-bottom)); width: min(90vw, 440px);
+      padding: 15px 19px; border: 1px solid rgba(138,28,28,.75); background: rgba(13,8,8,.96);
+      color: #e2cdb0; font-size: 17px; line-height: 1.35; text-align: center; box-shadow: 0 12px 45px #000;
+      opacity: 0; transform: translate(-50%, 14px); pointer-events: none; transition: opacity .35s, transform .35s;
+    }
+    .toast.show { opacity: 1; transform: translate(-50%, 0); }
+    .modal {
+      position: fixed; z-index: 20; inset: 0; display: grid; place-items: center; padding: 22px;
+      background: rgba(0,0,0,.82); backdrop-filter: blur(7px); opacity: 0; visibility: hidden;
+      transition: opacity .4s ease, visibility .4s;
+    }
+    .modal.open { opacity: 1; visibility: visible; }
+    .modal-panel {
+      position: relative; display: grid; grid-template-columns: minmax(120px, 230px) minmax(0, 1fr); gap: clamp(20px, 4vw, 38px);
+      width: min(760px, 100%); max-height: min(88vh, 760px); overflow: auto; padding: clamp(22px, 5vw, 42px);
+      border: 1px solid rgba(214,195,165,.52); background:
+        radial-gradient(ellipse at 12% 10%, rgba(138,28,28,.13), transparent 42%), #0d0a09;
+      box-shadow: 0 24px 100px rgba(0,0,0,.8), inset 0 0 35px rgba(214,195,165,.025);
+      transform: translateY(16px) scale(.97); transition: transform .45s cubic-bezier(.2,.75,.2,1);
+    }
+    .modal.open .modal-panel { transform: translateY(0) scale(1); }
+    .modal-art { width: 100%; aspect-ratio: 70 / 120; border: 1px solid rgba(214,195,165,.65); border-radius: 10px; overflow: hidden; }
+    .modal-art img { width: 100%; height: 100%; object-fit: cover; display: block; }
+    .modal-copy { align-self: center; text-align: left; }
+    .modal-kicker { color: var(--red); font: 10px var(--display); letter-spacing: .22em; text-transform: uppercase; }
+    .modal-title { margin: 9px 0 18px; font: 500 clamp(23px, 4vw, 34px)/1.2 var(--display); letter-spacing: .045em; }
+    .modal-text { white-space: pre-line; color: #d8c8b1; font-size: clamp(18px, 2.5vw, 21px); line-height: 1.48; }
+    .close-button { margin-top: 25px; padding: 10px 24px; border: 1px solid rgba(214,195,165,.55); background: transparent; color: var(--bone); font: 10px var(--display); letter-spacing: .18em; cursor: pointer; transition: background .25s, border-color .25s; }
+    .close-button:hover { border-color: var(--red); background: rgba(138,28,28,.15); }
+    .corner { position: fixed; z-index: 2; width: 38px; height: 38px; opacity: .45; pointer-events: none; }
+    .corner::before, .corner::after { content: ""; position: absolute; background: var(--bone-dim); }
+    .corner::before { width: 100%; height: 1px; top: 0; } .corner::after { height: 100%; width: 1px; left: 0; }
+    .corner.tl { top: 17px; left: 17px; } .corner.tr { top: 17px; right: 17px; transform: rotate(90deg); }
+    .corner.bl { bottom: 17px; left: 17px; transform: rotate(-90deg); } .corner.br { bottom: 17px; right: 17px; transform: rotate(180deg); }
+    .preview-indicator { display: none; margin-top: 14px; color: #bd7770; font: 9px var(--display); letter-spacing: .2em; }
+    .preview-indicator.show { display: block; }
+    @media (max-width: 620px) {
+      .page { padding-top: 45px; width: min(100% - 30px, 440px); }
+      .ornament { margin: 24px auto 22px; }
+      .countdown-wrap { margin-bottom: 34px; }
+      .countdown { padding: 17px 7px; gap: 2px; }
+      .time-name { font-size: 12px; }
+      .cards-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); width: min(100%, 380px); gap: 28px 20px; }
+      .card-action { margin-top: 8px; }
+      .hint { margin-top: 27px; }
+      .modal-panel { grid-template-columns: minmax(90px, 34%) minmax(0, 1fr); gap: 17px; padding: 18px; }
+      .modal-title { margin-bottom: 10px; }
+      .modal-text { font-size: 17px; }
+      .close-button { margin-top: 15px; padding: 9px 17px; }
+      .corner { width: 24px; height: 24px; }
+    }
+    @media (max-width: 360px) {
+      .page { width: calc(100% - 24px); }
+      .modal { padding: 12px; }
+      .modal-panel { grid-template-columns: 1fr; grid-template-columns: 92px 1fr; }
+      .modal-art { max-width: 92px; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after { scroll-behavior: auto !important; animation-duration: .01ms !important; transition-duration: .01ms !important; }
+    }
+  </style>
+</head>
+<body>
+  <canvas id="dust" aria-hidden="true"></canvas>
+  <i class="corner tl"></i><i class="corner tr"></i><i class="corner bl"></i><i class="corner br"></i>
+
+  <main class="page">
+    <div class="eyebrow">История, написанная звёздами</div>
+    <button class="date-title" id="secretTitle" type="button" aria-label="28 декабря">28.12</button>
+    <p class="subtitle">Четыре карты. Одна история. И целая вечность впереди.</p>
+    <div class="ornament" aria-hidden="true"><span>✧</span></div>
+
+    <section class="countdown-wrap" id="countdownWrap" aria-label="Обратный отсчёт">
+      <div class="countdown-label">До часа, когда откроется наша история</div>
+      <div class="countdown">
+        <div class="time-unit"><span class="time-value" id="days">000</span><span class="time-name">дней</span></div>
+        <div class="time-unit"><span class="time-value" id="hours">00</span><span class="time-name">часов</span></div>
+        <div class="time-unit"><span class="time-value" id="minutes">00</span><span class="time-name">минут</span></div>
+        <div class="time-unit"><span class="time-value" id="seconds">00</span><span class="time-name">секунд</span></div>
+      </div>
+    </section>
+
+    <p class="reveal-heading" id="revealHeading">Время пришло. Переверни карты одну за другой.</p>
+
+    <section class="cards-grid locked" id="cardsGrid" aria-label="Четыре карты Таро">
+      <div class="card-slot">
+        <button class="tarot-card" type="button" data-card="fool" aria-label="Первая карта, Шут">
+          <span class="card-inner"><span class="card-face card-back"><img src="img/rubashka.png" alt="Рубашка карты Таро"></span><span class="card-face card-front"><img src="img/fool.png" alt="Шут"></span></span>
+        </button>
+        <button class="card-action" type="button" data-read="fool">Прочесть послание</button>
+      </div>
+      <div class="card-slot">
+        <button class="tarot-card" type="button" data-card="star" aria-label="Вторая карта, Звезда">
+          <span class="card-inner"><span class="card-face card-back"><img src="img/rubashka.png" alt="Рубашка карты Таро"></span><span class="card-face card-front"><img src="img/star.png" alt="Звезда"></span></span>
+        </button>
+        <button class="card-action" type="button" data-read="star">Прочесть послание</button>
+      </div>
+      <div class="card-slot">
+        <button class="tarot-card" type="button" data-card="devil" aria-label="Третья карта, Дьявол">
+          <span class="card-inner"><span class="card-face card-back"><img src="img/rubashka.png" alt="Рубашка карты Таро"></span><span class="card-face card-front"><img src="img/devil.png" alt="Дьявол"></span></span>
+        </button>
+        <button class="card-action" type="button" data-read="devil">Прочесть послание</button>
+      </div>
+      <div class="card-slot">
+        <button class="tarot-card" type="button" data-card="world" aria-label="Четвёртая карта, Мир">
+          <span class="card-inner"><span class="card-face card-back"><img src="img/rubashka.png" alt="Рубашка карты Таро"></span><span class="card-face card-front"><img src="img/world.png" alt="Мир"></span></span>
+        </button>
+        <button class="card-action" type="button" data-read="world">Прочесть послание</button>
+      </div>
+    </section>
+
+    <div class="preview-indicator" id="previewIndicator">РЕЖИМ ПРЕДПРОСМОТРА ВКЛЮЧЁН</div>
+    <p class="hint" id="hint">Некоторые истории стоит открывать не спеша.</p>
+  </main>
+
+  <div class="toast" id="toast" role="status" aria-live="polite">Время ещё не пришло. Карты откроются вечером 28 декабря в 20:00.</div>
+
+  <div class="modal" id="modal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+    <div class="modal-panel">
+      <div class="modal-art"><img id="modalImage" src="img/fool.png" alt=""></div>
+      <div class="modal-copy">
+        <div class="modal-kicker">Послание для нас двоих</div>
+        <h2 class="modal-title" id="modalTitle">0 · Шут</h2>
+        <div class="modal-text" id="modalText"></div>
+        <button class="close-button" id="closeModal" type="button">Закрыть</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    "use strict";
+
+    // Замените placeholder-тексты ниже своими личными посланиями.
+    const cardsData = [
+      {
+        id: "fool", image: "img/fool.png", numeral: "0", title: "Шут",
+        text: "Наше начало — это смелость сделать шаг навстречу неизвестному.\n\nС тобой даже привычный мир становится приключением. Пусть впереди будет ещё множество дорог, на которые мы решимся вместе."
+      },
+      {
+        id: "star", image: "img/star.png", numeral: "XVII", title: "Звезда",
+        text: "Ты — мой тихий свет, который не гаснет даже в самые долгие ночи.\n\nЭта карта о надежде, нежности и мечтах, которым мы однажды дадим стать реальностью. Спасибо, что светишь рядом."
+      },
+      {
+        id: "devil", image: "img/devil.png", numeral: "XV", title: "Дьявол",
+        text: "Между нами живёт притяжение — сильное, дерзкое и совершенно наше.\n\nПусть эта карта напоминает не о цепях, а о свободном выборе снова и снова быть рядом, желать, смеяться и чувствовать."
+      },
+      {
+        id: "world", image: "img/world.png", numeral: "XXI", title: "Мир",
+        text: "Самая прекрасная точка пути — не конец, а мгновение, когда понимаешь: ты дома.\n\nПусть каждый пройденный год становится целой вселенной воспоминаний, а впереди всегда ждёт новая глава нашей общей истории."
+      }
+    ];
+
+    const TARGET = new Date("2026-12-28T20:00:00+03:00").getTime();
+    const countdownWrap = document.getElementById("countdownWrap");
+    const revealHeading = document.getElementById("revealHeading");
+    const cardsGrid = document.getElementById("cardsGrid");
+    const toast = document.getElementById("toast");
+    const previewIndicator = document.getElementById("previewIndicator");
+    const hint = document.getElementById("hint");
+    const modal = document.getElementById("modal");
+    let previewMode = new URLSearchParams(location.search).get("preview") === "true";
+    let isUnlocked = false;
+    let toastTimer;
+    let titleClicks = [];
+
+    function updateCountdown() {
+      const remaining = Math.max(0, TARGET - Date.now());
+      const totalSeconds = Math.floor(remaining / 1000);
+      const days = Math.floor(totalSeconds / 86400);
+      const hours = Math.floor((totalSeconds % 86400) / 3600);
+      const minutes = Math.floor((totalSeconds % 3600) / 60);
+      const seconds = totalSeconds % 60;
+      document.getElementById("days").textContent = String(days).padStart(2, "0");
+      document.getElementById("hours").textContent = String(hours).padStart(2, "0");
+      document.getElementById("minutes").textContent = String(minutes).padStart(2, "0");
+      document.getElementById("seconds").textContent = String(seconds).padStart(2, "0");
+      syncAccessState();
+    }
+
+    function syncAccessState() {
+      const unlockedNow = previewMode || Date.now() >= TARGET;
+      if (unlockedNow === isUnlocked) {
+        previewIndicator.classList.toggle("show", previewMode);
+        return;
+      }
+      isUnlocked = unlockedNow;
+      cardsGrid.classList.toggle("locked", !isUnlocked);
+      countdownWrap.classList.toggle("hidden", isUnlocked);
+      revealHeading.classList.toggle("visible", isUnlocked);
+      previewIndicator.classList.toggle("show", previewMode);
+      hint.textContent = isUnlocked
+        ? "Открывай карты по одной — у каждой есть своё послание."
+        : "Некоторые истории стоит открывать не спеша.";
+    }
+
+    function showToast() {
+      toast.classList.add("show");
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => toast.classList.remove("show"), 3600);
+    }
+
+    function togglePreview() {
+      previewMode = !previewMode;
+      syncAccessState();
+      if (!previewMode && Date.now() < TARGET) {
+        document.querySelectorAll(".tarot-card").forEach(card => {
+          card.classList.remove("flipped");
+        });
+      }
+    }
+
+    document.getElementById("secretTitle").addEventListener("click", () => {
+      const now = Date.now();
+      titleClicks = titleClicks.filter(time => now - time < 1500);
+      titleClicks.push(now);
+      if (titleClicks.length >= 5) {
+        titleClicks = [];
+        togglePreview();
+      }
+    });
+
+    document.querySelectorAll(".tarot-card").forEach(card => {
+      card.addEventListener("click", () => {
+        if (!isUnlocked) {
+          card.classList.remove("shake", "pulse");
+          void card.offsetWidth;
+          card.classList.add("shake", "pulse");
+          setTimeout(() => card.classList.remove("shake", "pulse"), 600);
+          showToast();
+          return;
+        }
+        if (card.classList.contains("flipped")) {
+          openModal(card.dataset.card);
+        } else {
+          card.classList.add("flipped");
+        }
+      });
+    });
+
+    document.querySelectorAll("[data-read]").forEach(button => {
+      button.addEventListener("click", () => openModal(button.dataset.read));
+    });
+
+    function openModal(id) {
+      const card = cardsData.find(item => item.id === id);
+      if (!card || !isUnlocked) return;
+      document.getElementById("modalImage").src = card.image;
+      document.getElementById("modalImage").alt = card.title;
+      document.getElementById("modalTitle").textContent = `${card.numeral} · ${card.title}`;
+      document.getElementById("modalText").textContent = card.text;
+      modal.classList.add("open");
+      document.body.style.overflow = "hidden";
+      document.getElementById("closeModal").focus();
+    }
+
+    function closeModal() {
+      modal.classList.remove("open");
+      document.body.style.overflow = "";
+    }
+    document.getElementById("closeModal").addEventListener("click", closeModal);
+    modal.addEventListener("click", event => { if (event.target === modal) closeModal(); });
+    document.addEventListener("keydown", event => {
+      if (event.key === "Escape" && modal.classList.contains("open")) closeModal();
+    });
+
+    // Лёгкая анимация пылинок на canvas — с учётом DPR и уменьшения движения.
+    (() => {
+      const canvas = document.getElementById("dust");
+      const ctx = canvas.getContext("2d");
+      const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+      let width = 0, height = 0, particles = [];
+      const count = Math.min(75, Math.max(28, Math.floor(window.innerWidth / 17)));
+      function resize() {
+        const dpr = Math.min(window.devicePixelRatio || 1, 2);
+        width = window.innerWidth; height = window.innerHeight;
+        canvas.width = Math.floor(width * dpr); canvas.height = Math.floor(height * dpr);
+        ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+        particles = Array.from({ length: count }, () => ({
+          x: Math.random() * width, y: Math.random() * height,
+          r: .35 + Math.random() * 1.05, speed: .08 + Math.random() * .22,
+          drift: (Math.random() - .5) * .16, alpha: .12 + Math.random() * .38,
+          phase: Math.random() * Math.PI * 2
+        }));
+      }
+      function draw(time = 0) {
+        ctx.clearRect(0, 0, width, height);
+        particles.forEach(p => {
+          const pulse = reducedMotion ? 1 : .72 + Math.sin(time * .0007 + p.phase) * .28;
+          ctx.beginPath();
+          ctx.fillStyle = `rgba(214,195,165,${p.alpha * pulse})`;
+          ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
+          ctx.fill();
+          if (!reducedMotion) {
+            p.y -= p.speed; p.x += p.drift;
+            if (p.y < -4) { p.y = height + 4; p.x = Math.random() * width; }
+            if (p.x < -4) p.x = width + 4;
+            if (p.x > width + 4) p.x = -4;
+          }
+        });
+        if (!reducedMotion) requestAnimationFrame(draw);
+      }
+      resize(); draw();
+      window.addEventListener("resize", resize, { passive: true });
+    })();
+
+    updateCountdown();
+    setInterval(updateCountdown, 1000);
+  </script>
+</body>
+</html>
